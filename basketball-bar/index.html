@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basketball Bar</title>
+<meta name="claude:search" content="A basketball timing game with ten levels. Press space or tap to stop a rainbow slider and hit the target number, across four worlds on a basketball court. Has easy, medium, hard and insane speeds, and a gold medal at the end.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<h1>Basketball Bar</h1>
+<div id="worlds"><button>World 1</button><button>World 2</button><button>World 3</button><button>World 4</button></div>
+<div id="diffs"></div>
+<div class="card" id="game">
+<h2 id="goal"></h2>
+<svg id="court" viewBox="0 0 400 200" role="img" aria-label="basketball court">
+<rect width="400" height="200" fill="#8ecbff"/><rect y="150" width="400" height="50" fill="#d99a52"/>
+<path d="M0 165H400M0 182H400" stroke="#c4853f"/><path d="M110 150L90 200M260 150V200H400" stroke="#fff" stroke-width="4" fill="none"/>
+<text id="clue" x="10" y="20" font-size="14" fill="#5c9fd6">t rex</text>
+<path d="M376 150V45" stroke="#555" stroke-width="8"/><rect x="364" y="30" width="8" height="55" fill="#fff" stroke="#222" stroke-width="2"/>
+<g id="kid" stroke="#2b1a33" stroke-width="5" stroke-linecap="round" fill="none"><circle cy="118" r="9" fill="#2b1a33"/><path d="M0 128V150L-9 170M0 150L9 170M0 133L12 141L21 136"/></g>
+<g id="ball"><circle r="11" fill="#e2571e" stroke="#2b1a33" stroke-width="2"/><path d="M-11 0H11M0 -11V11" stroke="#2b1a33" stroke-width="1.5"/></g>
+<path d="M330 80L338 112H356L364 80M334 96L356 112M360 96L338 112" fill="none" stroke="#fff" stroke-width="2"/><path d="M328 79H366" stroke="#d3271b" stroke-width="5"/>
+</svg>
+<div id="bar"></div>
+<p id="msg" aria-live="polite">Pick a difficulty, then press Start.</p>
+<button id="go">Start</button>
+</div>
+<button id="secret">Secret code:</button>
+<div id="codebox" hidden><input id="code" aria-label="Secret code" autocomplete="off" autocapitalize="off"><button id="ok">Enter</button><p id="said" aria-live="polite"></p></div>
+<div class="card" id="win" hidden><div id="medal">🥇</div><h2>You win the gold medal!</h2><p id="winText"></p><button id="again">Play again</button></div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

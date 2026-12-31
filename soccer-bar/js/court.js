@@ -24,4 +24,16 @@ export function shoot(world, hit) {
   };
   frame = requestAnimationFrame(step);
 }
-export const showClue = visible => { $("clue").style.display = visible ? "" : "none"; };
+// Places the clue can appear, clear of the players and the goal
+const SPOTS = [[10, 20], [90, 34], [170, 18], [250, 34], [335, 22], [85, 130], [110, 150], [15, 194], [100, 192], [180, 194], [290, 194]];
+let spot;
+// Shows the code somewhere new each time, or hides it when there is no code
+export function showClue(code) {
+  $("clue").style.display = code ? "" : "none";
+  if (!code) return;
+  const others = SPOTS.filter(s => s !== spot);
+  spot = others[Math.floor(Math.random() * others.length)];
+  $("clue").textContent = code;
+  $("clue").setAttribute("x", spot[0]);
+  $("clue").setAttribute("y", spot[1]);
+}

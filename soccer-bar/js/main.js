@@ -3,7 +3,7 @@ import * as slider from "./slider.js";
 import * as court from "./court.js";
 import { react } from "./effects.js";
 import { loadUnlocked, saveUnlocked } from "./storage.js";
-import { setupSecret } from "./secret.js";
+import { newCode, secretCode, setupSecret } from "./secret.js";
 
 const $ = id => document.getElementById(id);
 const state = { difficulty: "Easy", lv: 0, streak: 0, miss: 0, slow: 1, unlocked: loadUnlocked(), busy: false };
@@ -15,7 +15,7 @@ function draw() {
   if (world > state.unlocked) { state.unlocked = world; saveUnlocked(world); }
   slider.render(WORLDS[world].max, current);
   court.showGoalie(world === 4);
-  court.showClue(!world && state.slow === 1);
+  court.showClue(state.slow === 1 && secretCode());
   $("goal").textContent = `World ${world + 1}, level ${state.lv - START[world] + 1}: ${current.text}`;
   worldButtons.forEach((b, i) => {
     b.setAttribute("aria-pressed", i === world);
@@ -88,7 +88,7 @@ worldButtons.forEach((b, i) => {
   b.onclick = () => { if (i !== worldOf(state.lv) || !$("win").hidden) goTo(i); b.blur(); };
 });
 $("go").onclick = press;
-$("again").onclick = () => goTo(0);
+$("again").onclick = () => { newCode(); goTo(0); };
 setupSecret(() => {
   state.slow = 2;
   state.unlocked = 4;
@@ -100,5 +100,6 @@ addEventListener("keydown", e => {
   e.preventDefault();
   if (!e.repeat) press();
 });
+newCode();
 draw();
 court.rest(0);

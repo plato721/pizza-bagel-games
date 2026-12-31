@@ -28,3 +28,4 @@ button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
 @media(prefers-reduced-motion:reduce){#ball{transition:none}.pop{display:none}.shake{animation:none}}
+.home{display:inline-block;color:var(--ink);font-weight:800;margin-bottom:4px}

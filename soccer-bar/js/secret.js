@@ -1,5 +1,18 @@
 const $ = id => document.getElementById(id);
-const matches = () => $("code").value.toLowerCase().replace(/[^a-z]/g, "") === "great";
+// Lower case letters only, and at most 6 so they fit on the field
+const WORDS = [
+  "goal", "kick", "field", "boots", "cleats", "pizza", "bagel", "tiger", "panda",
+  "zebra", "shark", "eagle", "robot", "rocket", "comet", "moon", "star", "cloud",
+  "storm", "river", "beach", "mango", "lemon", "peach", "grape", "cookie", "candy",
+  "happy", "lucky", "magic", "pirate", "ninja", "dragon", "wizard", "castle",
+];
+let code;
+export const secretCode = () => code;
+export function newCode() {
+  const others = WORDS.filter(w => w !== code);
+  code = others[Math.floor(Math.random() * others.length)];
+}
+const matches = () => $("code").value.toLowerCase().replace(/[^a-z]/g, "") === code;
 export function setupSecret(onUnlock) {
   const touch = matchMedia("(pointer:coarse)").matches;
   const submit = () => {

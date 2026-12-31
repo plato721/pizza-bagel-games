@@ -1,5 +1,7 @@
 # Pizza Bagel Games
 
+These games are the brainchild of my 9-year-old son, built with help from me and [Claude](https://claude.com/claude-code).
+
 - `index.html` and `home.css`: the home page
 - `basketball-bar/`: Basketball Bar
 - `soccer-bar/`: Soccer Bar
